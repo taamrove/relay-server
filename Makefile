@@ -1,8 +1,8 @@
 # relay-server ops. Targets all assume SSH to the Unraid host works as root.
 # Run from this directory: `make deploy`, `make logs`, etc.
 
-HOST       ?= root@10.10.20.201
-REMOTE_DIR ?= /mnt/user/appdata/relay-server
+HOST       ?= trv@10.10.20.111
+REMOTE_DIR ?= /opt/appdata/relay-server
 HOST_PORT  ?= 8765
 CONTAINER  ?= relay-server
 IMAGE      ?= relay-server:latest
@@ -12,7 +12,7 @@ TOKEN_FILE ?= .deployed-token
 EDITOR_TOKEN_FILE ?= .deployed-editor-token
 # Item store lives OUTSIDE $(REMOTE_DIR) on purpose: `sync` runs rsync --delete
 # into REMOTE_DIR, which would wipe saved cues on every deploy.
-DATA_HOST_DIR ?= /mnt/user/appdata/relay-server-data
+DATA_HOST_DIR ?= /opt/appdata/relay-server-data
 
 # Per-role auth flags forwarded to the container. Override on the CLI:
 #   make deploy PUBLIC_PUBLISHERS=true   ← let any client publish without token
